@@ -1,65 +1,130 @@
-import Image from "next/image";
+'use client';
+import { useState } from 'react';
 
-export default function Home() {
+const bg = '#0d0d0d';
+const gold = '#C9A84C';
+const text = '#f0f0f0';
+
+function ClientView() {
+  const [show, setShow] = useState(false);
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{padding: '20px'}}>
+      <h2 style={{color: gold, fontSize: '24px', marginBottom: '16px'}}>Client Dashboard</h2>
+      <button
+        onClick={() => setShow(!show)}
+        style={{backgroundColor: gold, color: bg, padding: '12px 24px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontSize: '16px', fontWeight: 'bold'}}
+      >
+        {show ? 'Cancel' : 'Book Appointment'}
+      </button>
+      {show && (
+        <div style={{marginTop: '20px', padding: '20px', border: `1px solid ${gold}`, borderRadius: '8px'}}>
+          <p style={{color: gold, marginBottom: '8px'}}>Service:</p>
+          <select style={{width: '100%', padding: '10px', backgroundColor: '#1a1a1a', color: text, border: `1px solid ${gold}`, borderRadius: '8px', marginBottom: '16px'}}>
+            <option>Haircut</option>
+            <option>Manicure</option>
+            <option>Hair Color</option>
+          </select>
+          <p style={{color: gold, marginBottom: '8px'}}>Date:</p>
+          <input type="date" style={{width: '100%', padding: '10px', backgroundColor: '#1a1a1a', color: text, border: `1px solid ${gold}`, borderRadius: '8px', marginBottom: '16px'}} />
+          <button style={{backgroundColor: gold, color: bg, padding: '12px', borderRadius: '8px', border: 'none', cursor: 'pointer', width: '100%', fontSize: '16px', fontWeight: 'bold'}}>
+            Confirm Booking
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      )}
+    </div>
+  );
+}
+
+function MasterView() {
+  return (
+    <div style={{padding: '20px'}}>
+      <h2 style={{color: gold, fontSize: '24px', marginBottom: '16px'}}>Master Dashboard</h2>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px', marginBottom: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>Today Schedule</h3>
+        <p style={{color: text}}>10:00 - Anna - Haircut</p>
+        <p style={{color: text, marginTop: '8px'}}>12:00 - Maria - Manicure</p>
+        <p style={{color: text, marginTop: '8px'}}>15:00 - Elena - Hair Color</p>
+      </div>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>My Clients</h3>
+        <p style={{color: text}}>Total: 24 clients</p>
+      </div>
+    </div>
+  );
+}
+
+function AdminView() {
+  return (
+    <div style={{padding: '20px'}}>
+      <h2 style={{color: gold, fontSize: '24px', marginBottom: '16px'}}>Admin Panel</h2>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px', marginBottom: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>Masters</h3>
+        <p style={{color: text}}>Anna, Maria, Elena</p>
+      </div>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>Today Bookings</h3>
+        <p style={{color: text}}>12 appointments today</p>
+      </div>
+    </div>
+  );
+}
+
+function OwnerView() {
+  return (
+    <div style={{padding: '20px'}}>
+      <h2 style={{color: gold, fontSize: '24px', marginBottom: '16px'}}>Owner Dashboard</h2>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px', marginBottom: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>Revenue This Month</h3>
+        <p style={{color: gold, fontSize: '32px', fontWeight: 'bold'}}>₪ 12,450</p>
+      </div>
+      <div style={{border: `1px solid ${gold}`, borderRadius: '8px', padding: '16px'}}>
+        <h3 style={{color: gold, marginBottom: '8px'}}>Statistics</h3>
+        <p style={{color: text}}>Total clients: 156</p>
+        <p style={{color: text, marginTop: '8px'}}>This month: 48</p>
+      </div>
+    </div>
+  );
+}
+
+export default function Page() {
+  const [role, setRole] = useState('client');
+  const tabs = [
+    {id: 'client', label: 'Client'},
+    {id: 'master', label: 'Master'},
+    {id: 'admin', label: 'Admin'},
+    {id: 'owner', label: 'Owner'},
+  ];
+  return (
+    <div style={{backgroundColor: bg, minHeight: '100vh', color: text}}>
+      <h1 style={{color: gold, textAlign: 'center', padding: '24px', fontSize: '28px', fontWeight: 'bold'}}>
+        Luxury Salon
+      </h1>
+      <div style={{display: 'flex', borderBottom: `2px solid ${gold}`}}>
+        {tabs.map(tab => (
+          <button
+            key={tab.id}
+            onClick={() => setRole(tab.id)}
+            style={{
+              flex: 1,
+              padding: '14px',
+              backgroundColor: role === tab.id ? gold : 'transparent',
+              color: role === tab.id ? bg : gold,
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '14px',
+              fontWeight: 'bold'
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div>
+        {role === 'client' && <ClientView />}
+        {role === 'master' && <MasterView />}
+        {role === 'admin' && <AdminView />}
+        {role === 'owner' && <OwnerView />}
+      </div>
     </div>
   );
 }
